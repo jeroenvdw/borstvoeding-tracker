@@ -119,7 +119,7 @@ body {
   height: 38px;
 }
 
-.logo-svg {
+.logo-img {
   width: 100%;
   height: 100%;
   animation: logoFloat 4s ease-in-out infinite alternate;
@@ -432,7 +432,6 @@ body {
   font-family: var(--font-title);
   font-size: 1.4rem;
   font-weight: 700;
-  margin-bottom: 12px;
 }
 
 .feed-btn-icon-container {
@@ -462,6 +461,9 @@ body {
 .feed-btn.left-breast {
   color: var(--text-main);
 }
+.feed-btn.left-breast .feed-btn-lbl {
+  color: var(--accent-rose);
+}
 .feed-btn.left-breast .feed-btn-icon-container {
   background: var(--primary-light);
   color: var(--accent-rose);
@@ -476,6 +478,9 @@ body {
 .feed-btn.right-breast {
   color: var(--text-main);
 }
+.feed-btn.right-breast .feed-btn-lbl {
+  color: #3182CE;
+}
 .feed-btn.right-breast .feed-btn-icon-container {
   background: #EBF8FF;
   color: #3182CE;
@@ -484,7 +489,7 @@ body {
 .feed-btn.right-breast:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 24px var(--right-glow);
-  background: linear-gradient(180deg, var(--card-bg), #EBF8FF);
+  background: linear-gradient(180deg, var(--card-bg), var(--primary-light));
 }
 
 /* Button overrides for starting state */
