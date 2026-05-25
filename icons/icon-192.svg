@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0F5" />
+      <stop offset="100%" stop-color="#FFD1DC" />
+    </linearGradient>
+    <linearGradient id="heartGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B8B" />
+      <stop offset="100%" stop-color="#FF8E53" />
+    </linearGradient>
+  </defs>
+  <!-- Background Circle -->
+  <rect width="192" height="192" rx="40" fill="url(#grad)" />
+  <circle cx="96" cy="96" r="76" fill="none" stroke="#FFB7B2" stroke-width="4" stroke-dasharray="6 6" />
+  
+  <!-- Stylized Mother/Baby and Drop Icon -->
+  <g transform="translate(48, 44) scale(0.75)">
+    <!-- Heart & Drop Motif -->
+    <path d="M 64,115 
+             C 45,95 20,70 20,45 
+             A 25,25 0 0,1 70,25 
+             A 25,25 0 0,1 120,45 
+             C 120,70 95,95 64,115 Z" 
+          fill="url(#heartGrad)" 
+          opacity="0.85" />
+    <!-- Baby Nestling/Milk Drop Silhouette in White -->
+    <path d="M 64,35 
+             C 74,35 84,45 84,60 
+             C 84,80 64,100 64,100 
+             C 64,100 44,80 44,60 
+             C 44,45 54,35 64,35 Z" 
+          fill="#FFFFFF" />
+    <!-- Little halo/sparkle -->
+    <circle cx="64" cy="20" r="5" fill="#FF8E53" />
+  </g>
+</svg>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Borstvoeding Tracker</title>
+  <!-- Meta tags for PWA -->
+  <meta name="theme-color" content="#FFB7B2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Voeding">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- Styling -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <div class="app-title-group">
+          <div class="app-logo">
+            <!-- Inline SVG logo -->
+            <svg viewBox="0 0 100 100" class="logo-svg">
+              <defs>
+                <linearGradient id="logo-grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FF6B8B" />
+                  <stop offset="100%" stop-color="#FF8E53" />
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="45" fill="none" stroke="url(#logo-grad)" stroke-width="6" />
+              <path d="M 50,85 C 38,72 22,55 22,38 A 16,16 0 0,1 54,25 A 16,16 0 0,1 78,38 C 78,55 62,72 50,85 Z" fill="url(#logo-grad)" opacity="0.85" />
+              <path d="M 50,32 C 56,32 62,38 62,48 C 62,60 50,72 50,72 C 50,72 38,60 38,48 C 38,38 44,32 50,32 Z" fill="#FFFFFF" />
+            </svg>
+          </div>
+          <h1>KoalaVoeding</h1>
+        </div>
+        
+        <!-- Controls: Dark mode & Install -->
+        <div class="header-actions">
+          <button id="install-btn" class="icon-btn tooltip" aria-label="Installeer App" style="display: none;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            <span class="tooltip-text">Installeer App</span>
+          </button>
+          
+          <button id="theme-toggle" class="icon-btn tooltip" aria-label="Schakel Nachtmodus">
+            <svg id="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg id="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <span class="tooltip-text">Nachtmodus</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      
+      <!-- Live Dashboard Section -->
+      <section class="dashboard-section card">
+        <div class="last-feed-header">
+          <h2>Laatste Voeding</h2>
+          <span class="pulse-indicator active-indicator" id="live-indicator" style="display: none;">Actief bezig</span>
+        </div>
+        
+        <div class="dashboard-grid">
+          <!-- Side display -->
+          <div class="dashboard-side-card">
+            <span class="dashboard-side-label">Zijde</span>
+            <div class="dashboard-side-value" id="last-side-value">-</div>
+            <div class="side-graphics">
+              <!-- Visual of breast selection -->
+              <div class="breast-visual left" id="visual-left">L</div>
+              <div class="breast-visual right" id="visual-right">R</div>
+            </div>
+          </div>
+          
+          <!-- Elapsed Time display -->
+          <div class="dashboard-timer-card">
+            <span class="dashboard-timer-label" id="timer-label-text">Geleden</span>
+            <div class="dashboard-timer-value" id="elapsed-time-value">Geen data</div>
+            <div class="dashboard-time-detail" id="last-time-detail">Log een nieuwe voeding hieronder</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Active Feeding Banner (Shown when timer is running) -->
+      <section class="active-feeding-section card" id="active-banner" style="display: none;">
+        <div class="active-banner-content">
+          <div class="active-status-info">
+            <span class="active-side-tag" id="active-side-badge">LINKS</span>
+            <span class="active-text">Aan het voeden...</span>
+          </div>
+          <div class="active-timer" id="active-timer-val">00:00</div>
+        </div>
+        <div class="active-banner-actions">
+          <button id="active-switch-btn" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 1l4 4-4 4M3 19l-4-4 4-4M21 5H9a4 4 0 0 0-4 4v3M3 19h12a4 4 0 0 0 4-4v-3"/>
+            </svg>
+            Wissel kant
+          </button>
+          <button id="active-stop-btn" class="btn btn-primary btn-danger">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="4" width="16" height="16" rx="2" ry="2"/>
+            </svg>
+            Stop & Opslaan
+          </button>
+        </div>
+      </section>
+
+      <!-- Control Panel (Action Buttons) -->
+      <section class="controls-section">
+        <div class="main-buttons-grid">
+          <!-- Button Left -->
+          <button id="feed-left-btn" class="feed-btn left-breast" aria-label="Start voeding Links">
+            <span class="feed-btn-lbl">Links</span>
+            <div class="feed-btn-icon-container">
+              <svg viewBox="0 0 100 100" class="btn-icon">
+                <path d="M20,50 Q20,30 50,30 T80,50 Q80,70 50,70 T20,50" fill="none" stroke="currentColor" stroke-width="4"/>
+                <circle cx="50" cy="50" r="8" fill="currentColor"/>
+                <path d="M50,20 L50,10" stroke="currentColor" stroke-width="3"/>
+              </svg>
+            </div>
+            <span class="feed-btn-sub">Start links</span>
+          </button>
+          
+          <!-- Button Right -->
+          <button id="feed-right-btn" class="feed-btn right-breast" aria-label="Start voeding Rechts">
+            <span class="feed-btn-lbl">Rechts</span>
+            <div class="feed-btn-icon-container">
+              <svg viewBox="0 0 100 100" class="btn-icon">
+                <path d="M20,50 Q20,30 50,30 T80,50 Q80,70 50,70 T20,50" fill="none" stroke="currentColor" stroke-width="4"/>
+                <circle cx="50" cy="50" r="8" fill="currentColor"/>
+                <path d="M50,20 L50,10" stroke="currentColor" stroke-width="3"/>
+              </svg>
+            </div>
+            <span class="feed-btn-sub">Start rechts</span>
+          </button>
+        </div>
+        
+        <div class="quick-actions">
+          <button id="quick-log-btn" class="btn btn-secondary w-full">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="16"/>
+              <line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+            Snel handmatig invoeren
+          </button>
+        </div>
+      </section>
+
+      <!-- Statistics Section -->
+      <section class="stats-section card">
+        <h2 class="section-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          Statistieken van Vandaag
+        </h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-num" id="stat-total-count">0</span>
+            <span class="stat-lbl">Voedingen</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-avg-duration">0m</span>
+            <span class="stat-lbl">Gem. Duur</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-ratio">50/50</span>
+            <span class="stat-lbl">Links / Rechts</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- History Log -->
+      <section class="history-section card">
+        <div class="history-header">
+          <h2 class="section-title">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Geschiedenis
+          </h2>
+          <button id="clear-all-btn" class="text-btn danger-text">Wis alles</button>
+        </div>
+        
+        <div class="history-list" id="history-container">
+          <div class="empty-state">
+            <p>Nog geen voedingen geregistreerd.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data and Settings Section -->
+      <section class="settings-section card">
+        <h2 class="section-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          Gegevensbeheer
+        </h2>
+        <p class="settings-desc">Alle gegevens worden strikt lokaal op uw apparaat opgeslagen in de browser cache (`localStorage`). Er wordt niets naar een server verzonden.</p>
+        
+        <div class="settings-actions">
+          <button id="export-btn" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+            </svg>
+            Exporteer Data
+          </button>
+          
+          <label for="import-file" class="btn btn-secondary file-input-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            Importeer Data
+          </label>
+          <input type="file" id="import-file" accept=".json" style="display: none;">
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="app-footer">
+      <p>KoalaVoeding - Privacy-first Borstvoeding Tracker</p>
+    </footer>
+  </div>
+
+  <!-- Manual Entry Modal -->
+  <div class="modal" id="manual-modal">
+    <div class="modal-content card">
+      <div class="modal-header">
+        <h3 id="modal-title">Handmatige invoer</h3>
+        <button id="close-modal" class="close-btn" aria-label="Sluit dialoog">&times;</button>
+      </div>
+      <form id="manual-form">
+        <input type="hidden" id="manual-id">
+        <div class="form-group">
+          <label>Zijde</label>
+          <div class="radio-toggle-group">
+            <label class="radio-label">
+              <input type="radio" name="manual-side" value="Links" checked>
+              <span class="radio-btn-design">Links</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="manual-side" value="Rechts">
+              <span class="radio-btn-design">Rechts</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="manual-date">Startdatum</label>
+          <input type="date" id="manual-date" required>
+        </div>
+
+        <div class="form-group-row">
+          <div class="form-group">
+            <label for="manual-time">Starttijd</label>
+            <input type="time" id="manual-time" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="manual-duration">Duur (minuten)</label>
+            <input type="number" id="manual-duration" min="0" max="180" placeholder="bijv. 15">
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="cancel-modal" class="btn btn-secondary">Annuleren</button>
+          <button type="submit" class="btn btn-primary">Opslaan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
